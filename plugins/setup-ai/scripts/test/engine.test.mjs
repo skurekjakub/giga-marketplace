@@ -431,7 +431,7 @@ test('path tokens default to the old paths and follow a convention doc the repo 
   assert.ok(fs.existsSync(path.join(fresh.dir, 'docs', 'conventions', 'comment-policy.md')));
   assert.ok(fs.existsSync(path.join(fresh.dir, 'docs', 'gotchas', 'README.md')));
   assert.ok(fs.existsSync(path.join(fresh.dir, '.agents', 'resources', 'pr-guidelines.md')));
-  assert.match(read(fresh.dir, '.claude/agents/rubber-duk-review.md'), /`docs\/conventions\/comment-policy\.md` is authoritative/);
+  assert.match(read(fresh.dir, '.claude/agents/rubber-duk-review.md'), /against `docs\/conventions\/comment-policy\.md`/);
   assert.equal(record(fresh.dir).tokens.COMMENT_POLICY_PATH, 'docs/conventions/comment-policy.md');
   assert.equal(facts.tokens.COMMENT_POLICY_PATH, '.ai/comment-policy.md');
   assert.equal(facts.tokens.PR_GUIDE_PATH, '.ai/shared/commit-and-pr-format.md');
