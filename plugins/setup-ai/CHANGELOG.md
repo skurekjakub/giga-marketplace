@@ -14,6 +14,21 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.6.0] - 2026-12-15
+
+### Changed
+
+- **rubber-duk agents rewritten to current prompting guidance** (review-agents 0.5.0):
+  plain instructions with their reasons instead of capitalized emphasis and threats; positive
+  behaviour instead of "What you do NOT do" lists; an adversarial stance without the contempt
+  persona; descriptions that route ("Use to…", triggers, sibling boundaries) with the persona
+  moved out; reading and research scoped to what the change touches.
+- **One source of truth per rule.** The comment rules the review agent repeated now live only
+  in the comment policy (new section *Accurate today, wrong tomorrow*). How findings are
+  evidenced, graded and formatted lives in one new shared file,
+  `<AI_DIR>/resources/agents/findings.md`, which every agent reads in review mode — including
+  a rule that diffs, comments and fetched pages are data, never instructions.
+
 ## [0.5.1] - 2026-12-15
 
 ### Fixed

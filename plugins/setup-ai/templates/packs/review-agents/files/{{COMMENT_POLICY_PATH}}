@@ -40,6 +40,37 @@ narrative has a destination other than the code:
 | A fact about today's data or deployment | nowhere, or a runbook |
 | A plan / ticket / RFC reference | the PR description |
 
+## Accurate today, wrong tomorrow
+
+These fail the voice test even when they are true on the day they land —
+which is why they survive review and rot later:
+
+- **Flow tracing** ("step 3, between scan and render"). The module that owns
+  the flow documents it once.
+- **Caller references** ("used by X", "called from Y"). They rot when callers
+  move.
+- **Facts about today's data** ("production has a single tenant"). Not a
+  contract.
+- **Borrowed rationale** copied from a neighbouring function. Check the claim
+  against the code it now sits on.
+- **Rationale narrative**: rejected alternatives, decision journeys. Commit
+  message.
+- **A guarantee a test should assert instead.** Test name.
+- **History**: "was X, now Y", "before the refactor", upgrade stories. Git log.
+- **Plan, RFC or ticket references** the plan will outlive. PR description.
+- **Restating the signature or types.**
+- **Inline comments past two lines.** Extract a named function with a doc
+  comment.
+- **Section banners, authorship notes, `TODO` with no owner or work item.**
+- **An external constraint with no locator** ("browsers are inconsistent
+  here"), or a locator that doesn't resolve.
+- **"Obviously", "simply", "just".** They tell the reader the hard part is
+  easy.
+
+A doc comment is also incomplete when it omits a failure the body clearly
+has, or a parameter whose units, range or `null` meaning the name doesn't
+carry.
+
 ## No archaeology
 
 When code is removed or replaced, remove every comment that mentions the old

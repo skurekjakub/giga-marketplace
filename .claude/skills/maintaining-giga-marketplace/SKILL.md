@@ -44,6 +44,8 @@ company or person.
 
 ## Template pack changes
 
+Writing or editing an agent body or skill instructions: read `references/agent-prompts.md` first.
+
 REQUIRED: read `references/pack-format.md` before touching `pack.json`, `files/**`, `placeholders.json` or `detect()`. Bump the pack's `version` on every change — `session-check` tells bootstrapped repos to update when it moves — and bump `setup-ai`'s `plugin.json` version with it (and its marketplace entry's `version`), with a `CHANGELOG.md` entry for the new version. Adding or removing a pack also means editing the pack list in setup-ai's `plugin.json` description **and** its marketplace entry.
 
 Either kind: keep the plugin/pack catalog in `README.md` in step.
