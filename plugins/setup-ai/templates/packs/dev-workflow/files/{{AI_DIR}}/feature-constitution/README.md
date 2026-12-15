@@ -3,8 +3,9 @@
 One folder per feature at `<domain>/<slug>/`: the evergreen `README.md`
 describing the feature as it exists now, its published `explainer.html`, and
 the frozen journal of how it was built (`research.md`, `unknowns.md`,
-`spec.md`, `plan*.md`). `feature-development` writes them; its
-`references/constitution-folder.md` is the full convention.
+`spec.md`, `plan*.md`). `feature-development` writes them;
+`.claude/skills/feature-development/references/constitution-folder.md` is
+the full convention.
 
 ## Domains
 

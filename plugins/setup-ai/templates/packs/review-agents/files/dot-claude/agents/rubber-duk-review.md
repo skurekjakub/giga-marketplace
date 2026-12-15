@@ -47,11 +47,8 @@ that contradicts a skill it tells you to load.
 **Convention docs.** Their forbidden patterns are mechanical to check: grep
 the changed files for each shape the relevant docs describe.
 
-**Async-first.** A sync escape hatch around an async read — a preloaded
-closure, a sync-after-init accessor, a module-level snapshot — is a finding;
-the fix is to make the function async and await it up the chain. The reverse,
-a signature flipped to async with its callers awaiting, is the intended shape
-in any change, never churn or scope creep.
+**Async-first** (`wr:async-first`). Report the sync escape hatch, never the
+flip.
 
 **Comments.** Grade every comment the change adds, and every comment left
 standing in a block it touches, against `{{COMMENT_POLICY_PATH}}`: the two

@@ -1,8 +1,8 @@
 {
   "name": "baseline",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Agent working rules",
-  "summary": "A standing-rules file for agents (reply style, handoffs, design rulings, comments, tests, finishing work) imported from CLAUDE.md or AGENTS.md, plus PR guidelines — with sections that switch on for the other packs you install.",
+  "summary": "A standing-rules file for agents (reply style, handoffs, design rulings, comments, tests, finishing work), each rule with a permanent ID that skills and docs cite, imported from CLAUDE.md or AGENTS.md; a reference checker for the repo's markdown; and PR guidelines.",
   "options": {
     "rulesImport": {
       "type": "single",
@@ -45,6 +45,11 @@
     {
       "to": ".gitignore",
       "text": ".cache/claude-scratch/"
+    }
+  ],
+  "todo": [
+    {
+      "text": "Add `node <AI_DIR>/scripts/check-ai-references.mjs` to the repo's verify command and to CI. The working rules (`wr:check-ai-references`) tell agents to run it after every change; verify and CI catch the runs they skip."
     }
   ]
 }

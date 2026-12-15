@@ -78,13 +78,9 @@ Two traps, and one non-trap:
 - **A bug you found.** Report it and file it as a follow-up. Fixing a bug
   inside a behavior-preserving refactor makes the "nothing changed" claim
   false and hides the fix in a diff nobody reviews for logic.
-- **A sync→async flip is not scope creep.** Propagating `await` up a call
-  chain is a shape change the refactor makes in place whenever its intent
-  needs an async read on that chain — not a behaviour change, never filed
-  as a follow-up to keep the refactor "pure". The follow-up-worthy
-  violation is the opposite: a sync accessor or preloaded snapshot standing
-  in for the flip. `{{AI_DIR}}/agent-working-rules.md` § Design rulings
-  is the rule; its one exception is a boundary this repo doesn't own.
+- **A sync→async flip is not scope creep** (`wr:async-first`). It is a
+  shape change, not a behaviour change, so the refactor makes it in place
+  whenever its intent needs an async read on that chain.
 
 Anything deferred — a relocated violation, a found bug, an improvement
 outside the refactor's intent — the orchestrator (never a subagent) writes
@@ -344,14 +340,12 @@ Findings specific to this flow, which a reviewer should be asked to hunt:
 
 - a behavior change smuggled into a move — the diff should be relocations
   and renames; logic edits inside a moved block need naming and justifying
-- an unjustified sync escape hatch added to avoid an async flip
+- a sync escape hatch added to avoid an async flip (`wr:async-first`)
 - an old structure left standing beside the new one
 - a compatibility alias or re-export shim kept for an old name —
   single-repo code has no external consumers, so the alias is the hop the
   refactor exists to remove
-- an archaeology comment (`// moved from`, `// was X`, `// kept for
-  compatibility`) naming the old location — the diff and git log already
-  record the move
+- an archaeology comment naming the old location (`wr:no-archaeology`)
 - doc locators the move broke
 
 ### Phase 7 — Finish

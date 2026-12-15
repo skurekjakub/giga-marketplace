@@ -26,7 +26,7 @@ Before writing anything, determine where the feature information will come from.
 
 2. **Read the implementation.** Use the path, commit hash, or branch the user provided. Explore the relevant source files — read class definitions, public APIs, method implementations, and configuration.
 <!-- @if option:writingSkills=docs-source-validation -->
-   Use the source navigation reference from the `docs-source-validation` skill (`references/solution-map.md`) if you need to locate related code.
+   Use the source navigation reference from the `docs-source-validation` skill (`.claude/skills/docs-source-validation/references/solution-map.md`) if you need to locate related code.
 <!-- @endif -->
 
 3. **Extract the user-facing behavior.** From the source code, identify:

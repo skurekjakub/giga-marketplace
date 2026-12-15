@@ -489,8 +489,7 @@ Findings specific to this flow, to ask the reviewer for by name:
 - **The adjacent instance left unfixed** — the same defect at a second call
   site the inventory missed. Either fix it in this bugfix or name it in
   "what deliberately does not change".
-- **Archaeology comments** introduced by the fix (Ground rules § Comments
-  the fix leaves behind).
+- **Archaeology comments** introduced by the fix (`wr:no-archaeology`).
 
 List every finding to the user before applying any of them, with a verdict
 on each — valid, or rebutted and why. A finding silently folded into the

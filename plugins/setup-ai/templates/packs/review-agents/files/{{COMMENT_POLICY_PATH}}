@@ -73,12 +73,9 @@ carry.
 
 ## No archaeology
 
-When code is removed or replaced, remove every comment that mentions the old
-shape, and write the remaining comments as if the code had always been this
-way. No "replaces X", "now uses Y", "kept for compatibility with the old…".
+`wr:no-archaeology` in `{{AI_DIR}}/agent-working-rules.md`.
 
 ## Tests
 
-Test bodies are labelled by phase — `// Arrange`, `// Act`, `// Assert`
-(`// Act & Assert` when one expression; no label for an absent phase). The
-test name carries the behaviour; don't restate it in a comment.
+Test bodies are labelled by phase (`wr:test-phase-labels`). The test name
+carries the behaviour; don't restate it in a comment.

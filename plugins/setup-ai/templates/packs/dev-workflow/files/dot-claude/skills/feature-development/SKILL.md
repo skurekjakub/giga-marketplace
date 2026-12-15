@@ -109,10 +109,7 @@ after this change?"_ If not, move and rename it.
 paths and areas this work never touches.
 
 The rule against unrelated refactoring holds through every phase, with one
-exception: a sync→async flip. The codebase is async-first
-(`{{AI_DIR}}/agent-working-rules.md` § Design rulings), so a signature
-flipped to async and awaited up the chain proposes the required shape; the finding reserved here is a sync escape hatch (a preloaded
-snapshot, a sync-after-init accessor) proposed instead of the flip.
+exception: a sync→async flip, which `wr:async-first` puts in scope.
 
 The orchestrator — never a subagent — writes deferred work to
 `{{AI_DIR}}/followups/<domain>/<slug>.md`, per `{{AI_DIR}}/followups/README.md`. Future
@@ -383,8 +380,7 @@ Findings specific to this flow a reviewer should be asked to hunt:
   integrated" (Ground rules § Reorganize toward the target structure —
   don't bolt on)
 - forbidden compatibility aliases or re-export shims (same section)
-- forbidden archaeology comments (Ground rules § Every comment follows the
-  comment policy)
+- forbidden archaeology comments (`wr:no-archaeology`)
 - an undocumented function or a narrative comment (same section)
 
 A feature does not pass Phase 6 with an unaddressed finding, or an open

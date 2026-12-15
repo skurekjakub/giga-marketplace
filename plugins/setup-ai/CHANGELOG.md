@@ -14,6 +14,28 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.7.0] - 2026-12-15
+
+### Added
+
+- **Working-rule IDs** (baseline 0.4.0). Every rule in `<AI_DIR>/agent-working-rules.md`
+  opens with a permanent ID (`[wr:async-first]`). Skills, agents and convention docs cite the
+  ID instead of restating the rule (`wr:cite-rule-by-id`); the async-first, archaeology,
+  test-phase-label and fixture rules lost their copies in the dev-workflow skills, the
+  rubber-duk agents, the comment policy and the test conventions.
+- **`<AI_DIR>/scripts/check-ai-references.mjs`** (baseline). Checks every rule ID,
+  `@`-import, markdown link, `[[slug]]` and quoted file path in the repo's markdown and exits
+  1 on a broken one. Journals get link and slug checks only; third-party skills, git-ignored
+  paths and placeholders are skipped. `wr:check-ai-references` makes it mandatory after every
+  change; a pack manual step asks for it in the verify command and CI. The wizard runs it at
+  the end of an install or update.
+
+### Changed
+
+- review-agents (0.6.0) requires baseline, whose rules its agents and docs cite.
+- Example paths in the test-layout convention are placeholders, and the feature-constitution
+  README names the constitution convention by its full path, so both pass the check.
+
 ## [0.6.0] - 2026-12-15
 
 ### Changed
