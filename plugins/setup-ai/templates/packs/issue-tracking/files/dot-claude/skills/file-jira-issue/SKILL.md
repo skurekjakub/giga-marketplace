@@ -10,6 +10,13 @@ Produces a well-formed ticket in the {{JIRA_PROJECT}} project, parented under
 the right epic, whose body someone can pick up cold and act on. The body
 format is in [references/issue-body-template.md](references/issue-body-template.md)
 — read it before drafting.
+<!-- @if envtoken:JIRA_PROJECT|envtoken:JIRA_SITE -->
+
+> **Values from the environment.** `{{JIRA_PROJECT}}` and `{{JIRA_SITE}}` in this skill
+> are environment variables (set in the git-ignored `.claude/settings.local.json` or the
+> shell), not literal text. Resolve them once before building JQL, links or issue keys —
+> `echo "{{JIRA_PROJECT}} {{JIRA_SITE}}"` in Bash — and use the values from then on.
+<!-- @endif -->
 <!-- @if option:codeWork=yes -->
 
 Codebase work — a Story or Bug about the code, tests, tooling or deployment —

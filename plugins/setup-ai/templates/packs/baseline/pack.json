@@ -1,6 +1,6 @@
 {
   "name": "baseline",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Agent working rules",
   "summary": "A standing-rules file for agents (reply style, handoffs, design rulings, comments, tests, finishing work) imported from CLAUDE.md or AGENTS.md, plus PR guidelines — with sections that switch on for the other packs you install.",
   "options": {
@@ -11,13 +11,13 @@
         {
           "value": "agents-md",
           "label": "AGENTS.md",
-          "description": "Append the @-import to AGENTS.md and create no CLAUDE.md. Claude Code reads AGENTS.md itself, so a CLAUDE.md that only re-imports it is a second entry point to keep in step.",
-          "defaultWhen": "detect:agentsMd+!detect:claudeMd"
+          "description": "Append the @-import to AGENTS.md (created when missing) and create no CLAUDE.md. Claude Code reads AGENTS.md itself, so a CLAUDE.md that only re-imports it is a second entry point to keep in step. The default unless the repo already keeps a CLAUDE.md.",
+          "defaultWhen": "!detect:claudeMd"
         },
         {
           "value": "claude-md",
           "label": "CLAUDE.md",
-          "description": "Append the @-import to CLAUDE.md (created when missing; it also imports AGENTS.md when the repo has one).",
+          "description": "Append the @-import to CLAUDE.md (created when missing; it also imports AGENTS.md when the repo has one). The default when the repo already keeps a CLAUDE.md.",
           "default": true
         }
       ]

@@ -45,8 +45,15 @@ function scratchRepo() {
   return { dir, values, cleanup: () => { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(values, { force: true }); } };
 }
 
+// The machine's installed plugins stay out of the results: `plugins` stands in
+// for `claude plugin list --json` (none installed unless a test says so).
 function engine(...argv) {
-  const r = spawnSync(process.execPath, [ENGINE, ...argv], { encoding: 'utf8' });
+  return engineWith({ plugins: [] }, ...argv);
+}
+
+function engineWith({ plugins }, ...argv) {
+  const env = { ...process.env, SETUP_AI_PLUGIN_LIST: JSON.stringify(plugins) };
+  const r = spawnSync(process.execPath, [ENGINE, ...argv], { encoding: 'utf8', env });
   return JSON.parse(r.stdout);
 }
 
@@ -195,6 +202,18 @@ test('condition grammar: ! negates, + ands, | ors', async () => {
   assert.equal(evalCond('option:agents=c|profile:nextjs', ctx), true);
   assert.equal(evalCond('option:agents', ctx), true);
   assert.throws(() => evalCond('nonsense:x', ctx), /bad condition term/);
+});
+
+test('condition grammar: envtoken holds only for a whole ${VAR} token value', async () => {
+  // Arrange
+  const { evalCond } = await import('../lib/conditions.mjs');
+  const ctx = { packs: [], options: {}, detect: null, tokens: { A: '${JIRA_SITE}', B: 'acme.atlassian.net', C: 'https://${HOST}/x' } };
+  // Act & Assert
+  assert.equal(evalCond('envtoken:A', ctx), true);
+  assert.equal(evalCond('envtoken:B', ctx), false);
+  assert.equal(evalCond('envtoken:C', ctx), false);
+  assert.equal(evalCond('envtoken:MISSING', ctx), false);
+  assert.equal(evalCond('!envtoken:B', ctx), true);
 });
 
 test('deepMerge keeps user scalars, merges objects and dedupes arrays', async () => {
@@ -634,4 +653,147 @@ test('prereqs --update refreshes marketplaces and updates plugins from the repo 
   const steps = res.results.map((r) => r.step);
   assert.ok(steps.includes('claude plugin marketplace update giga-marketplace'), JSON.stringify(steps));
   assert.ok(res.results.filter((r) => r.step.startsWith('claude ')).every((r) => r.cwd === repo.dir));
+});
+
+test('a repo with neither AGENTS.md nor CLAUDE.md defaults to importing the rules from a new AGENTS.md', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  const { rulesImport: _r, ...options } = VALUES.options;
+  fs.writeFileSync(repo.values, JSON.stringify({ ...VALUES, options }));
+  // Act
+  const plan = engine('plan', '--dest', repo.dir, '--packs', 'baseline', '--values', repo.values);
+  const render = engine('render', '--dest', repo.dir, '--packs', 'baseline', '--values', repo.values, '--defaults');
+  // Assert
+  assert.equal(plan.optionDefaults.rulesImport, 'agents-md');
+  assert.equal(render.ok, true, JSON.stringify(render.errors));
+  assert.equal(fs.existsSync(path.join(repo.dir, 'CLAUDE.md')), false);
+  assert.equal(read(repo.dir, 'AGENTS.md'), '# shop\n\n@.agents/agent-working-rules.md\n');
+});
+
+test('a repo that keeps a CLAUDE.md still defaults to importing the rules from CLAUDE.md', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  write(repo.dir, 'CLAUDE.md', '# shop\n');
+  const { rulesImport: _r, ...options } = VALUES.options;
+  fs.writeFileSync(repo.values, JSON.stringify({ ...VALUES, options }));
+  // Act
+  const plan = engine('plan', '--dest', repo.dir, '--packs', 'baseline', '--values', repo.values);
+  // Assert
+  assert.equal(plan.optionDefaults.rulesImport, 'claude-md');
+});
+
+test('an installed alternative distribution satisfies a plugin requirement and is the one enabled', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  const plugins = [{ id: 'superpowers@superpowers-marketplace', scope: 'user', enabled: true }];
+  // Act
+  const plan = engineWith({ plugins }, 'plan', '--dest', repo.dir, '--packs', 'dev-workflow', '--values', repo.values);
+  const render = engineWith({ plugins }, 'render', '--dest', repo.dir, '--packs', 'dev-workflow', '--values', repo.values);
+  // Assert
+  const superpowers = plan.prerequisites.plugins.filter((p) => p.id.startsWith('superpowers@'));
+  assert.deepEqual(superpowers.map((p) => [p.id, p.status]), [['superpowers@superpowers-marketplace', 'installed']]);
+  assert.equal(render.ok, true, JSON.stringify(render.errors));
+  const settings = JSON.parse(read(repo.dir, '.claude/settings.json'));
+  assert.equal(settings.enabledPlugins['superpowers@superpowers-marketplace'], true);
+  assert.equal('superpowers@claude-plugins-official' in settings.enabledPlugins, false);
+  assert.deepEqual(settings.extraKnownMarketplaces['superpowers-marketplace'], { source: { source: 'github', repo: 'obra/superpowers-marketplace' } });
+});
+
+test('with no distribution installed, a plugin requirement asks for its primary id', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  // Act
+  const plan = engine('plan', '--dest', repo.dir, '--packs', 'dev-workflow', '--values', repo.values);
+  // Assert
+  const superpowers = plan.prerequisites.plugins.filter((p) => p.id.startsWith('superpowers@'));
+  assert.deepEqual(superpowers.map((p) => [p.id, p.status]), [['superpowers@claude-plugins-official', 'missing']]);
+});
+
+test('Jira values given as ${VAR} references are explained in the skills and listed as env prerequisites', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  const tokens = { ...VALUES.tokens, JIRA_SITE: '${JIRA_SITE}', JIRA_PROJECT: '${JIRA_PROJECT}', JIRA_CLOUD_ID: '${JIRA_CLOUD_ID}' };
+  fs.writeFileSync(repo.values, JSON.stringify({ ...VALUES, tokens }));
+  // Act
+  const plan = engine('plan', '--dest', repo.dir, '--packs', 'issue-tracking', '--values', repo.values);
+  const render = engine('render', '--dest', repo.dir, '--packs', 'issue-tracking', '--values', repo.values);
+  // Assert
+  assert.equal(render.ok, true, JSON.stringify(render.errors));
+  assert.deepEqual(plan.missingTokens, []);
+  const env = plan.prerequisites.env.map((e) => e.name);
+  for (const name of ['JIRA_SITE', 'JIRA_PROJECT', 'JIRA_CLOUD_ID']) assert.ok(env.includes(name), JSON.stringify(env));
+  for (const skill of ['file-jira-issue', 'test-issue']) {
+    assert.match(read(repo.dir, `.claude/skills/${skill}/SKILL.md`), /Values from the environment\.[\s\S]*echo "\$\{JIRA_PROJECT\} \$\{JIRA_SITE\}"/);
+  }
+  assert.equal(JSON.parse(read(repo.dir, '.mcp.json')).mcpServers.jira.env.JIRA_SITE, '${JIRA_SITE}');
+});
+
+test('literal Jira values get no environment note and no extra env prerequisites', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  // Act
+  const plan = engine('plan', '--dest', repo.dir, '--packs', 'issue-tracking', '--values', repo.values);
+  engine('render', '--dest', repo.dir, '--packs', 'issue-tracking', '--values', repo.values);
+  // Assert
+  assert.deepEqual(plan.prerequisites.env.map((e) => e.name).sort(), ['JIRA_API_TOKEN', 'JIRA_EMAIL']);
+  assert.doesNotMatch(read(repo.dir, '.claude/skills/file-jira-issue/SKILL.md'), /Values from the environment/);
+});
+
+test('the question notification reuses notify-done, wired to AskUserQuestion with the ask argument', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  fs.writeFileSync(repo.values, JSON.stringify({ ...VALUES, options: { ...VALUES.options, hooks: ['notify-ask-user'] } }));
+  // Act
+  const render = engine('render', '--dest', repo.dir, '--packs', 'hooks', '--values', repo.values);
+  // Assert
+  assert.equal(render.ok, true, JSON.stringify(render.errors));
+  const settings = JSON.parse(read(repo.dir, '.claude/settings.json'));
+  assert.deepEqual(Object.keys(settings.hooks), ['PreToolUse']);
+  const [entry] = settings.hooks.PreToolUse;
+  assert.equal(entry.matcher, 'AskUserQuestion');
+  assert.match(entry.hooks[0].command, /\.claude\/hooks\/notify-done" ask$/);
+  assert.ok(fs.existsSync(path.join(repo.dir, '.claude', 'hooks', 'notify-done')));
+});
+
+test('detect reads a uv + pytest + poe Python project for its test and verify commands', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  fs.rmSync(path.join(repo.dir, 'package.json'));
+  write(repo.dir, 'pyproject.toml', [
+    '[project]', 'name = "factory"', '',
+    '[dependency-groups]', 'dev = ["pytest>=8", "ruff", "pyright", "poethepoet"]', '',
+    '[tool.poe.tasks]', 'lint = "ruff check ."', 'verify = ["lint", "test"]', '',
+    '[tool.ruff]', 'line-length = 100', '',
+  ].join('\n'));
+  write(repo.dir, 'uv.lock', 'version = 1\n');
+  fs.mkdirSync(path.join(repo.dir, 'tests'));
+  // Act
+  const facts = engine('detect', '--dest', repo.dir);
+  // Assert
+  assert.equal(facts.flags.python, true);
+  assert.equal(facts.flags.uv, true);
+  assert.equal(facts.flags.verifyScript, true);
+  assert.equal(facts.tokens.VERIFY_CMD, 'uv run poe verify');
+  assert.equal(facts.tokens.TEST_CMD, 'uv run pytest');
+  assert.equal(facts.tokens.UNIT_TEST_GLOB, 'tests/**/test_*.py');
+  assert.equal(facts.tokens.STACK_SUMMARY, 'Python / uv / pytest / ruff / pyright');
+});
+
+test('a Node repo is not read as Python', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  // Act
+  const facts = engine('detect', '--dest', repo.dir);
+  // Assert
+  assert.equal(facts.flags.python, false);
+  assert.equal(facts.tokens.UNIT_TEST_GLOB, '**/*.test.*');
 });

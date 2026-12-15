@@ -106,7 +106,7 @@ Repo facts a bugfix runs into:
 - **Production-only bugs.** A bug that reproduces only in a production build
   is often a build-output gap (files the runtime reads that the build didn't
   include) or a caching difference, not a logic error. Check that first.
-- **Everything in `CLAUDE.md` still applies to a two-line fix** — the
+- **Everything in `AGENTS.md` / `CLAUDE.md` still applies to a two-line fix** — the
   comment policy, the framework-docs mandate, and `{{CONVENTIONS_DIR}}/` for the
   surface you touch.
 

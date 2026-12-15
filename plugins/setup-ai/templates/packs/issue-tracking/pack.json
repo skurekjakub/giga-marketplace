@@ -1,6 +1,6 @@
 {
   "name": "issue-tracking",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "title": "Issue filing & QA (Jira, GitHub)",
   "summary": "file-jira-issue drafts six-word, four-block tickets under the right epic with real ADF links, through the jira-mcp server (installed into .mcp.json); file-github-issue files the same shape of issue on GitHub with the gh CLI; test-issue QA-verifies a Jira ticket's fix against the app running locally and posts an honest verdict comment.",
   "requires": {
@@ -21,6 +21,21 @@
         "name": "JIRA_API_TOKEN",
         "why": "Atlassian API token (id.atlassian.com → Security → API tokens) for the jira-mcp server. Same place as JIRA_EMAIL; never committed.",
         "when": "option:issueSkills=file-jira-issue|option:issueSkills=test-issue"
+      },
+      {
+        "name": "JIRA_SITE",
+        "why": "Jira Cloud site host. The values file sets the JIRA_SITE token to `${JIRA_SITE}`, so the jira-mcp server and the skills read it from the environment — set it next to JIRA_EMAIL.",
+        "when": "envtoken:JIRA_SITE+option:issueSkills=file-jira-issue|envtoken:JIRA_SITE+option:issueSkills=test-issue"
+      },
+      {
+        "name": "JIRA_PROJECT",
+        "why": "Jira project key. The values file sets the JIRA_PROJECT token to `${JIRA_PROJECT}`, so the jira-mcp server and the skills read it from the environment — set it next to JIRA_EMAIL.",
+        "when": "envtoken:JIRA_PROJECT+option:issueSkills=file-jira-issue|envtoken:JIRA_PROJECT+option:issueSkills=test-issue"
+      },
+      {
+        "name": "JIRA_CLOUD_ID",
+        "why": "Jira Cloud tenant id. The values file sets the JIRA_CLOUD_ID token to `${JIRA_CLOUD_ID}`, so the jira-mcp server and the skills read it from the environment — set it next to JIRA_EMAIL.",
+        "when": "envtoken:JIRA_CLOUD_ID+option:issueSkills=file-jira-issue|envtoken:JIRA_CLOUD_ID+option:issueSkills=test-issue"
       }
     ],
     "vendorSkills": [

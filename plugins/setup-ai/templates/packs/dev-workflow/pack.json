@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Development workflows",
   "summary": "Phased orchestration skills for feature work, bugfixes, behaviour-preserving refactors and read-only codebase analysis — with journals under AI_DIR (feature constitutions, bugfix and refactor records, follow-ups, DoD checklists, regression suites, diagrams), rubber-duk review gates and published explainers.",
   "requires": {
@@ -15,7 +15,16 @@
           "name": "claude-plugins-official",
           "repo": "anthropics/claude-plugins-official"
         },
-        "why": "Each workflow phase runs a superpowers skill (brainstorming, writing-plans, subagent-driven-development, systematic-debugging, TDD, code review, finishing a branch)."
+        "alternatives": [
+          {
+            "id": "superpowers@superpowers-marketplace",
+            "marketplace": {
+              "name": "superpowers-marketplace",
+              "repo": "obra/superpowers-marketplace"
+            }
+          }
+        ],
+        "why": "Each workflow phase runs a superpowers skill (brainstorming, writing-plans, subagent-driven-development, systematic-debugging, TDD, code review, finishing a branch). Either distribution satisfies it; the one already installed is used."
       },
       {
         "id": "research-planning@giga-marketplace",

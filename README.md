@@ -48,8 +48,8 @@ versions.
 
 | Pack | Installs |
 |---|---|
-| `baseline` | Agent working rules imported from `CLAUDE.md` (or `AGENTS.md`), PR guidelines |
-| `hooks` | Guard-rail bash hooks: block destructive commands, prefer the verify command, require commit and PR bodies, format on edit, re-inject context after compaction, periodic rule reminders, done notifications, ADO PR limits, rtk-compacted source reads |
+| `baseline` | Agent working rules imported from `AGENTS.md` (or `CLAUDE.md` when the repo keeps one), PR guidelines |
+| `hooks` | Guard-rail bash hooks: block destructive commands, prefer the verify command, require commit and PR bodies, format on edit, re-inject context after compaction, periodic rule reminders, done and question notifications, ADO PR limits, rtk-compacted source reads |
 | `review-agents` | `rubber-duk-*` subagents (review, security audit, backend, frontend, unit tests, e2e, prose review for posts and docs) with a per-repo stack profile (Next.js or generic) and starter convention docs |
 | `dev-workflow` | Feature, bugfix, refactor and read-only analysis workflows with journals, review gates and published explainers |
 | `issue-tracking` | Jira ticket filing and ticket QA, with the [jira-mcp](https://github.com/skurekjakub/jira-mcp) server wired into `.mcp.json`; GitHub issue filing with the `gh` CLI |
@@ -63,7 +63,8 @@ else it needs, and the wizard checks it before installing.
 
 Several packs build on these, and the wizard installs them when a chosen pack needs them:
 [`superpowers`](https://github.com/obra/superpowers), `frontend-design` and `skill-creator`
-from `claude-plugins-official`.
+from `claude-plugins-official`. Superpowers from obra's `superpowers-marketplace` counts too:
+whichever is installed is the one the packs use.
 
 ## Renamed plugins
 

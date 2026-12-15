@@ -39,7 +39,7 @@ When they disagree, the engine wins — fix this file.
 - `mcp` servers are merged into the target's `.mcp.json` (committed): secrets **must** be
   `${VAR}` references, with the variable listed in `requires.env`.
 
-- `requires.plugins` → the wizard installs them at project scope and `render` writes `enabledPlugins` (+ `extraKnownMarketplaces` for non-official marketplaces) into the target's `.claude/settings.json`.
+- `requires.plugins` → the wizard installs them at project scope and `render` writes `enabledPlugins` (+ `extraKnownMarketplaces` for non-official marketplaces) into the target's `.claude/settings.json`. An entry may list `alternatives` (`[{ id, marketplace }]`, other distributions of the same plugin): the first enabled on the machine, else the first installed, else the entry itself is used everywhere; duplicates across packs pool their alternatives. `SETUP_AI_PLUGIN_LIST` (JSON of `claude plugin list --json`) overrides the installed-plugin lookup — tests set it.
 - `requires.vendorSkills` → `npx skills add <source> --skill … -a claude-code -y --copy` (Node ≥ 22.20). `--skill` takes the SKILL.md `name:`, not the folder.
 - `requires.cli` → only checked and reported (plan, session-check); nothing installs CLIs. On `platform:win32`, `bash` means Git Bash.
 - The wizard shows the merged prerequisites of the chosen packs and asks yes/no before installing anything; no aborts the install.
@@ -65,7 +65,7 @@ When they disagree, the engine wins — fix this file.
 
 `${{ github.expr }}` (with spaces) is left alone — only unspaced `{{NAME}}` is a token.
 
-**Condition grammar:** `pack:<name>` · `option:<key>` (non-empty) · `option:<key>=<value>` (multi: contains) · `profile:<name>` · `detect:<flag>` · `platform:win32`. `!` negates a term, `+` ands, `|` ors (`+` binds tighter): `detect:vitest+option:agents=rubber-duk-tests`.
+**Condition grammar:** `pack:<name>` · `option:<key>` (non-empty) · `option:<key>=<value>` (multi: contains) · `profile:<name>` · `detect:<flag>` · `platform:win32` · `envtoken:<TOKEN>` (the token's value is a whole `${VAR}` reference). `!` negates a term, `+` ands, `|` ors (`+` binds tighter): `detect:vitest+option:agents=rubber-duk-tests`.
 
 ## Tokens and detection
 

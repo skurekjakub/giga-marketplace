@@ -5,22 +5,48 @@ import { onPath, run } from './proc.mjs';
 import { vendorSkillPresent } from './vendor.mjs';
 
 // One collector per requirement kind: filter by `when`, dedupe across packs,
-// and remember which packs asked for it.
+// and remember which packs asked for it. Duplicates pool their plugin
+// `alternatives`, so one pack listing a distribution is enough.
 function collect(all, order, ctx, pick, keyOf) {
   const byKey = new Map();
   for (const name of order) {
     for (const item of pick(all[name].requires ?? {})) {
       if (item.when && !evalCond(item.when, ctx)) continue;
       const key = keyOf(item);
-      if (byKey.has(key)) byKey.get(key).requiredBy.push(name);
-      else byKey.set(key, { ...item, requiredBy: [name] });
+      const seen = byKey.get(key);
+      if (!seen) {
+        byKey.set(key, { ...item, requiredBy: [name] });
+        continue;
+      }
+      seen.requiredBy.push(name);
+      const extra = (item.alternatives ?? []).filter((a) => !(seen.alternatives ?? []).some((s) => s.id === a.id));
+      if (extra.length) seen.alternatives = [...(seen.alternatives ?? []), ...extra];
     }
   }
   return [...byKey.values()];
 }
 
-/** Claude Code plugins the packs need: `{ id, marketplace, why, requiredBy }`. */
-export const requiredPlugins = (all, order, ctx) => collect(all, order, ctx, (r) => r.plugins ?? [], (p) => p.id);
+/**
+ * Claude Code plugins the packs need: `{ id, marketplace, why, requiredBy }`.
+ * A requirement may list `alternatives` (other distributions of the same
+ * plugin); the first one enabled on this machine, else the first installed,
+ * else the requirement itself is what is reported, installed and enabled.
+ */
+export const requiredPlugins = (all, order, ctx) => collect(all, order, ctx, (r) => r.plugins ?? [], (p) => p.id)
+  .map((req) => chooseDistribution(req, installedPlugins()));
+
+function chooseDistribution({ alternatives, ...req }, list) {
+  if (!alternatives?.length || !list) return req;
+  const candidates = [req, ...alternatives];
+  const entry = (c) => findInstalled(list, c.id);
+  const chosen = candidates.find((c) => isEnabled(entry(c))) ?? candidates.find((c) => entry(c)) ?? req;
+  return { ...req, id: chosen.id, marketplace: chosen.marketplace };
+}
+
+// `plugin list --json` has reported both { id, enabled } and
+// { name, marketplace, status } shapes; accept either.
+const findInstalled = (list, id) => list?.find((i) => i.id === id || (i.name && `${i.name}@${i.marketplace}` === id));
+const isEnabled = (hit) => Boolean(hit && (hit.enabled ?? hit.status === 'enabled'));
 
 /** Third-party skills, one entry per skill: `{ source, skill, why, requiredBy }`. */
 export const requiredVendorSkills = (all, order, ctx) => collect(
@@ -45,9 +71,21 @@ export function envVarSet(dest, name) {
 
 let pluginListCache;
 
-/** Installed plugins from `claude plugin list --json`, or null when unavailable. */
+/**
+ * Installed plugins from `claude plugin list --json`, or null when unavailable.
+ * `SETUP_AI_PLUGIN_LIST` (that command's JSON) stands in for it — the tests
+ * use it so results don't depend on the machine's plugins.
+ */
 function installedPlugins() {
   if (pluginListCache !== undefined) return pluginListCache;
+  if (process.env.SETUP_AI_PLUGIN_LIST !== undefined) {
+    try {
+      pluginListCache = JSON.parse(process.env.SETUP_AI_PLUGIN_LIST);
+    } catch {
+      pluginListCache = null;
+    }
+    return pluginListCache;
+  }
   const r = run('claude', ['plugin', 'list', '--json']);
   try {
     pluginListCache = r.code === 0 ? JSON.parse(r.stdout) : null;
@@ -79,11 +117,8 @@ export function prereqStatus(all, order, ctx, dest) {
   const list = installedPlugins();
   const markets = knownMarketplaces();
   const plugins = requiredPlugins(all, order, ctx).map((p) => {
-    // `plugin list --json` has reported both { id, enabled } and
-    // { name, marketplace, status } shapes; accept either.
-    const hit = list?.find((i) => i.id === p.id || (i.name && `${i.name}@${i.marketplace}` === p.id));
-    const enabled = hit && (hit.enabled ?? hit.status === 'enabled');
-    const status = list === null ? 'unknown' : hit ? (enabled ? 'installed' : 'disabled') : 'missing';
+    const hit = findInstalled(list, p.id);
+    const status = list === null ? 'unknown' : hit ? (isEnabled(hit) ? 'installed' : 'disabled') : 'missing';
     const marketplaceKnown = markets === null ? null : markets.includes(p.id.split('@')[1]);
     return { id: p.id, why: p.why, requiredBy: p.requiredBy, status, marketplaceKnown, marketplace: p.marketplace };
   });

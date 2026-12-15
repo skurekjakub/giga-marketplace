@@ -14,6 +14,36 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- **Plugin alternatives.** A `requires.plugins` entry may list `alternatives` — other
+  distributions of the same plugin. The first one enabled on the machine (else the first
+  installed, else the requirement itself) is what `plan` reports, `prereqs` installs and
+  `render` enables in `.claude/settings.json`; duplicates across packs pool their
+  alternatives. dev-workflow and review-agents accept `superpowers@superpowers-marketplace`
+  next to `superpowers@claude-plugins-official`, so a repo with obra's Superpowers no longer
+  gets the official copy enabled too.
+- **Environment-sourced tokens.** A token whose value is a whole `${VAR}` reference is read
+  from the environment at run time. New condition term `envtoken:<TOKEN>`. issue-tracking:
+  with `JIRA_SITE` / `JIRA_PROJECT` / `JIRA_CLOUD_ID` set to `${…}`, the Jira skills tell the
+  agent to resolve them first, and the variables are listed as env prerequisites.
+- hooks: `notify-ask-user` — the desktop notification on PreToolUse/AskUserQuestion (Claude is
+  waiting on an answer). It reuses `notify-done`, called with the argument `ask`. Off by default.
+- detect: Python projects — `flags.python`, `flags.uv`, `flags.pytest`; from `pyproject.toml`,
+  `uv.lock` and a poe `verify` task it infers `VERIFY_CMD` (`uv run poe verify`),
+  `TEST_CMD` (`uv run pytest`), `UNIT_TEST_GLOB` (`tests/**/test_*.py`) and the stack summary,
+  and a poe `verify` task counts as a verify script (turning `prefer-verify-script` on by default).
+- `SETUP_AI_PLUGIN_LIST` (the JSON of `claude plugin list --json`) stands in for the installed
+  plugins; the tests use it so results don't depend on the machine.
+
+### Changed
+
+- baseline: `rulesImport` defaults to `agents-md` unless the repo already keeps a `CLAUDE.md` —
+  also in a repo with neither file, where AGENTS.md is created. Claude Code reads AGENTS.md
+  itself, so no CLAUDE.md is created just to import it. The bugfix workflow names both files.
+
 ## [0.3.0] - 2026-10-30
 
 ### Added

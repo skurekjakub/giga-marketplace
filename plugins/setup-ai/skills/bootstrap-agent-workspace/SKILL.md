@@ -112,9 +112,9 @@ From its output:
 Write the answers into the values file's `options`. Every key in `missingOptions` needs an
 answer: `render` refuses while one is unset, because an unset `hooks` or `agents` would
 otherwise install none. (`--defaults` takes `optionDefaults` for all of them — only when the
-user said "use the defaults".) In a repo with an `AGENTS.md` and no `CLAUDE.md`,
-`rulesImport` defaults to `agents-md`: the working rules are imported from AGENTS.md and no
-CLAUDE.md is created.
+user said "use the defaults".) Unless the repo already keeps a `CLAUDE.md`, `rulesImport`
+defaults to `agents-md`: the working rules are imported from AGENTS.md (created when
+missing) and no CLAUDE.md is created — Claude Code reads AGENTS.md itself.
 
 ### 4. The prerequisite gate
 
@@ -157,7 +157,10 @@ question offering the inferred value as the first option and "Other" for their o
 is rendered until `missingTokens` is empty.
 
 A token has exactly three sources: what `detect` inferred, the catalog `default`, or the
-user's answer. When none of the three gives a value — the user can't answer, won't, or said
+user's answer. An answer may be a `${VAR}` reference when the user keeps the value in the
+environment (for example a Jira site or project key they set in `.claude/settings.local.json`):
+write it as is — the templates explain it and `plan` lists the variable under `env` — and
+skip any lookup for that token. When none of the three gives a value — the user can't answer, won't, or said
 "don't ask me" — drop the packs or options that need that token (`firstUsedIn` names them),
 tell the user which and why, and install the rest. A made-up value (`TODO_…`, `CHANGE_ME`,
 `example.com`, a guessed project key) renders a broken skill; the engine rejects the
@@ -211,7 +214,7 @@ or overwrite only. With nothing in `existing`, there is nothing to ask.
    is shown with its error and the user decides whether to continue. Plugins and MCP servers
    installed now load in the **next** session; say so.
 2. `render --packs <chosen> --values <file> [--overwrite …] [--adopt …]`. It writes the
-files, appends to `CLAUDE.md` (or `AGENTS.md`) and `.gitignore`, adds the accepted
+files, appends to `AGENTS.md` (or `CLAUDE.md`) and `.gitignore`, adds the accepted
 `packageScripts` to `package.json`, merges `.claude/settings.json` (hooks,
 `enabledPlugins`, `extraKnownMarketplaces` — editing the file in place, and never adding a
 hook script the repo already wires) and `.mcp.json`, and records the install in

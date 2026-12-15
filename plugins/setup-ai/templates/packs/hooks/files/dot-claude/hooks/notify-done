@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Stop hook — fires when Claude finishes its overall response. Pings a desktop
-# notification so you don't have to keep the terminal in focus.
+# Desktop notification so you don't have to keep the terminal in focus. Wired
+# twice, by option:
+#   notify-done      Stop hook — Claude finished its overall response ("done").
+#   notify-ask-user  PreToolUse/AskUserQuestion, called with the argument `ask` —
+#                    Claude is waiting on an answer ("has a question for you").
 #
 #   Linux:   notify-send. Suppressed when the focused window is a terminal or an
 #            editor with an integrated terminal (needs xdotool + xprop on X11 or
@@ -14,7 +17,10 @@
 set -euo pipefail
 
 TITLE="Claude Code"
-MESSAGE="done"
+case "${1:-}" in
+    ask) MESSAGE="has a question for you" ;;
+    *) MESSAGE="done" ;;
+esac
 
 notify_linux() {
     local should_notify=true

@@ -1,8 +1,8 @@
 {
   "name": "hooks",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Guard-rail hooks",
-  "summary": "Bash hooks wired into .claude/settings.json: block destructive git/rm commands, steer to one verify command, require commit bodies, format on edit, re-inject project context after compaction, periodic rule reminders, done notifications, ADO PR body limits, rtk-compacted source reads.",
+  "summary": "Bash hooks wired into .claude/settings.json: block destructive git/rm commands, steer to one verify command, require commit bodies, format on edit, re-inject project context after compaction, periodic rule reminders, done and question notifications, ADO PR body limits, rtk-compacted source reads.",
   "requires": {
     "cli": [
       {
@@ -64,6 +64,12 @@
           "default": false
         },
         {
+          "value": "notify-ask-user",
+          "label": "Desktop notification on a question",
+          "description": "PreToolUse/AskUserQuestion: the same notification when Claude stops to ask you something, so a long run doesn't sit waiting unnoticed.",
+          "default": false
+        },
+        {
           "value": "ado-pr-body",
           "label": "Azure DevOps PR body guard",
           "description": "PreToolUse on ADO PR create/update MCP tools: injects PR guidelines, blocks bodies over 4000 chars.",
@@ -91,7 +97,7 @@
     "dot-claude/hooks/project-context": "option:hooks=project-context",
     "dot-claude/hooks/remind-rules": "option:hooks=remind-rules",
     "{{AI_DIR}}/reminders.md": "option:hooks=remind-rules",
-    "dot-claude/hooks/notify-done": "option:hooks=notify-done",
+    "dot-claude/hooks/notify-done": "option:hooks=notify-done|option:hooks=notify-ask-user",
     "dot-claude/hooks/ado-pr-body": "option:hooks=ado-pr-body",
     "dot-claude/hooks/require-commit-format": "option:hooks=require-commit-format",
     "dot-claude/hooks/rtk-read-compact": "option:hooks=rtk-read-compact"
@@ -129,6 +135,17 @@
               "type": "command",
               "shell": "bash",
               "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/require-commit-format\""
+            }
+          ]
+        },
+        {
+          "@when": "option:hooks=notify-ask-user",
+          "matcher": "AskUserQuestion",
+          "hooks": [
+            {
+              "type": "command",
+              "shell": "bash",
+              "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/notify-done\" ask"
             }
           ]
         },

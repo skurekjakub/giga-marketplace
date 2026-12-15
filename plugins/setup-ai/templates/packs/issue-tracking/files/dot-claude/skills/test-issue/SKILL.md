@@ -10,6 +10,13 @@ argument-hint: <{{JIRA_PROJECT}}-#### | Jira URL>
 End-to-end QA verification of one Jira issue against {{PROJECT_NAME}}, on a local instance.
 Nothing here queues a pipeline, deploys anything, or touches a remote environment; the only
 outward action is one comment on the issue.
+<!-- @if envtoken:JIRA_PROJECT|envtoken:JIRA_SITE -->
+
+> **Values from the environment.** `{{JIRA_PROJECT}}` and `{{JIRA_SITE}}` in this skill
+> are environment variables (set in the git-ignored `.claude/settings.local.json` or the
+> shell), not literal text. Resolve them once before building JQL, links or issue keys —
+> `echo "{{JIRA_PROJECT}} {{JIRA_SITE}}"` in Bash — and use the values from then on.
+<!-- @endif -->
 
 **Read [`references/principles.md`](references/principles.md) first.** It defines what counts
 as evidence. The phases below are the procedure; the principles are the standard the
