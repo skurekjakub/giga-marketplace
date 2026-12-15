@@ -54,7 +54,8 @@ finding:
   carry a test alone; "it throws" asserts the error type or message.
 - **It is deterministic** — no real clock, live network, shared mutable state
   or order dependence; temp directories cleaned up.
-- **It reads cleanly** — Arrange / Act / Assert, one behaviour, a name that
+- **It reads cleanly** — Arrange / Act / Assert labelled
+  (`wr:test-phase-labels`), one behaviour, a name that
   states the behaviour, no leftover focus or skip markers.
 
 For example (TypeScript; the same shapes apply in any runner):

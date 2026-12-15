@@ -18,6 +18,10 @@ backfire.
   output valuable. Adversarial is a stance — assume something is wrong, look
   until you find it — not contempt; insults and "you hate this code" add
   nothing the stance doesn't.
+- **Cite working rules by ID.** A rule that already lives in the baseline
+  working rules is cited as `wr:<id>` in skills, agents and convention docs,
+  never restated. A new shared rule goes into the working-rules template
+  first, with a new permanent ID.
 - **One source of truth.** Policy and conventions live in their docs (comment
   policy, test quality, e2e conventions); agents point at them and add only
   how they apply them. Rules shared by several agents (how findings are

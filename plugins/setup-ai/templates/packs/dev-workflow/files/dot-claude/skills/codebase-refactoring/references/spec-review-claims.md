@@ -26,6 +26,5 @@ The claims worth naming explicitly:
   survives the move into a client-reachable path is not.
 
 One claim a reviewer must not make: **that a function has to stay
-synchronous.** Async flips are expected under
-`{{AI_DIR}}/agent-working-rules.md` § Design rulings (async-first) — reviewers must flag
-proposed sync escape hatches instead of defending the sync signature.
+synchronous.** `wr:async-first` governs: the flip is expected, and the
+finding is a proposed sync escape hatch.

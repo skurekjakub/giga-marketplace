@@ -223,6 +223,9 @@ hook script the repo already wires) and `.mcp.json`, and records the install in
 ### 8. Verify and report
 
 - `errors` must be empty — a leftover `{{UPPER}}` token is a bug to fix, not a to-do.
+- With baseline installed, `node <AI_DIR>/scripts/check-ai-references.mjs` passes. A
+  broken reference in a rendered file is a template bug; one in the repo's own files is
+  reported to the user with the checker's line.
 - Delete the values file.
 - `git status --short` shows only the files the render reported.
 - Report, as a short checklist:
@@ -320,7 +323,8 @@ every `update`. Its sections, all optional:
 ## finish           <!-- steps before the commit: CHANGELOG entry, commit-message format -->
 ```
 
-Agents apply the whole file. Write one when the user asks for a repo-specific rule in a
+Agents apply the whole file. A bullet that relies on a working rule cites its ID
+(`wr:async-first`) rather than restating it. Write one when the user asks for a repo-specific rule in a
 workflow or agent, and when carrying over in step 6; keep each bullet one rule, pointing at
 the repo file that holds the detail (`see .ai/shared/commit-and-pr-format.md`) rather than
 copying it.

@@ -836,3 +836,49 @@ test('a Node repo is not read as Python', (t) => {
   assert.equal(facts.flags.python, false);
   assert.equal(facts.tokens.UNIT_TEST_GLOB, '**/*.test.*');
 });
+
+function checkReferences(dir) {
+  const script = path.join(dir, VALUES.tokens.AI_DIR, 'scripts', 'check-ai-references.mjs');
+  return spawnSync(process.execPath, [script, dir], { encoding: 'utf8' });
+}
+
+for (const packs of [ALL_PACKS, 'baseline,review-agents', 'baseline']) {
+  test(`every reference in a fresh ${packs} render resolves`, (t) => {
+    // Arrange
+    const repo = scratchRepo();
+    t.after(repo.cleanup);
+    engine('render', '--dest', repo.dir, '--packs', packs, '--values', repo.values);
+    for (const name of ['STYLE_GUIDE_PATH', 'MARKDOWN_SYNTAX_REF', 'EXAMPLE_DIAGRAM_PATH', 'CATEGORIES_FILE_PATH', 'SOLUTION_OR_ENTRY_POINT']) {
+      const file = path.join(repo.dir, VALUES.tokens[name]);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, '');
+    }
+    // Act
+    const check = checkReferences(repo.dir);
+    // Assert
+    assert.equal(check.status, 0, check.stderr);
+  });
+}
+
+test('the reference check names each broken rule ID, link, slug and path', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  engine('render', '--dest', repo.dir, '--packs', 'baseline', '--values', repo.values);
+  fs.mkdirSync(path.join(repo.dir, 'docs'), { recursive: true });
+  fs.writeFileSync(path.join(repo.dir, 'docs', 'guide.md'), [
+    'Follow `wr:no-such-rule`.',
+    'See [the setup](missing/setup.md) and [[no-such-feature]].',
+    'The entry point is `src/missing/entry.ts`.',
+    'Placeholders such as `src/<area>/<module>.ts` are fine.',
+  ].join('\n'));
+  // Act
+  const check = checkReferences(repo.dir);
+  // Assert
+  assert.equal(check.status, 1);
+  assert.match(check.stderr, /docs\/guide\.md: cites wr:no-such-rule/);
+  assert.match(check.stderr, /references missing\/setup\.md/);
+  assert.match(check.stderr, /links \[\[no-such-feature\]\]/);
+  assert.match(check.stderr, /references src\/missing\/entry\.ts/);
+  assert.doesNotMatch(check.stderr, /<module>/);
+});

@@ -51,10 +51,8 @@ sources (`research-planning:iterative-research`) rather than memory.
 - **Fail fast at boundaries.** A failure throws or exits with a typed error;
   logging and carrying on hides the failure until it surfaces somewhere else.
   A branch that "should never happen" throws.
-- **Async-first.** When a function comes to depend on an async read, make it
-  async and await it up the chain. In IMPLEMENT mode make that flip without
-  asking; in REVIEW mode the flip is never a finding, but a sync workaround
-  around an async read is.
+- **Async-first** (`wr:async-first`). In IMPLEMENT mode make the flip
+  without asking; in REVIEW mode report the sync workaround, never the flip.
 - **Types you can trust.** Narrow external input with validation instead of
   casts or non-null assertions on values you don't control.
 - **Server data stays on the server.** Environment values, raw database rows

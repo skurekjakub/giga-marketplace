@@ -93,8 +93,8 @@ the done-criteria. Read it before writing the first file. The parts that take
 the longest are the parts that make the file usable:
 
 - **Solution code** is full replacement code for the changed parts, doc
-  comments per `{{COMMENT_POLICY_PATH}}`, no archaeology comments, no
-  narrative. Include the "looks wrong but isn't" list — every question a
+  comments per `{{COMMENT_POLICY_PATH}}`, no archaeology comments
+  (`wr:no-archaeology`), no narrative. Include the "looks wrong but isn't" list — every question a
   reviewer will ask, answered with a precedent in the repo or a locator.
 - **Tests** name the files to touch and the behaviour each new test pins.
   Know what throws under the test runner (framework APIs that need a request
