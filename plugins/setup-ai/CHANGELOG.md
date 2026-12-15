@@ -14,6 +14,15 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.5.1] - 2026-12-15
+
+### Fixed
+
+- A re-render no longer keeps tracking files its packs stopped producing (a moved path token
+  such as `GOTCHAS_PATH`, an option that dropped a file): they leave the record, stay on disk
+  and are listed in the new `untracked` field of `render`, so `status` stops reporting them as
+  missing.
+
 ## [0.5.0] - 2026-12-15
 
 ### Changed

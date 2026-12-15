@@ -459,6 +459,25 @@ test('gotchas: the index wins over a single file, and either counts as the templ
   assert.equal(gotchas.file, 'notes/gotchas.md');
 });
 
+test('a re-render stops tracking files its packs no longer produce and leaves them on disk', (t) => {
+  // Arrange
+  const repo = scratchRepo();
+  t.after(repo.cleanup);
+  engine('render', '--dest', repo.dir, '--packs', 'baseline,review-agents', '--values', repo.values);
+  const moved = { ...VALUES, tokens: { ...VALUES.tokens, GOTCHAS_PATH: 'notes/gotchas/README.md' } };
+  fs.writeFileSync(repo.values, JSON.stringify(moved));
+  // Act
+  const res = engine('render', '--update', '--dest', repo.dir, '--packs', 'review-agents', '--values', repo.values);
+  // Assert
+  assert.equal(res.ok, true, JSON.stringify(res.errors));
+  assert.deepEqual(res.untracked, ['docs/gotchas/README.md']);
+  const files = record(repo.dir).files;
+  assert.equal(files['docs/gotchas/README.md'], undefined);
+  assert.ok(files['notes/gotchas/README.md']);
+  assert.ok(Object.values(files).some((e) => e.pack === 'baseline'), 'a pack left out of the render keeps its entries');
+  assert.ok(fs.existsSync(path.join(repo.dir, 'docs', 'gotchas', 'README.md')));
+});
+
 test('adopting keeps the repo file, records it as the baseline, and only re-raises it when the template moves', (t) => {
   // Arrange
   const repo = scratchRepo();

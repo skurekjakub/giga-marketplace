@@ -40,9 +40,11 @@ function applyAppends(all, order, ctx, dry) {
 
 // The install record: what was installed, with which values, and a hash per
 // file so `--update` can tell rendered files from user-edited ones. `fileEntries`
-// holds this run's entries; a file it leaves out keeps its previous entry.
-function writeRecord(all, order, ctx, fileEntries, prev, addedScripts, appended) {
+// holds this run's entries; a file it leaves out keeps its previous entry,
+// except the `untracked` ones its pack no longer produces.
+function writeRecord(all, order, ctx, fileEntries, prev, addedScripts, appended, untracked) {
   const fileHashes = { ...(prev?.files ?? {}), ...fileEntries };
+  for (const dest of untracked) delete fileHashes[dest];
   const packNames = [...new Set([...(prev?.packs ?? []).map((p) => p.name), ...order])];
   // A render of some packs must not forget what earlier renders required.
   const plugins = [...new Set([...(prev?.plugins ?? []), ...requiredPlugins(all, order, ctx).map((p) => p.id)])];
@@ -76,7 +78,9 @@ function writeRecord(all, order, ctx, fileEntries, prev, addedScripts, appended)
 /**
  * Writes the selected template files, applies appends, adds `packageScripts`
  * to package.json, merges `.claude/settings.json` and `.mcp.json`, and
- * writes the install record. `--adopt` records the repo's own files (or
+ * writes the install record. Recorded files of the rendered packs that this run
+ * no longer produces are reported as `untracked` and dropped from the record
+ * (left on disk). `--adopt` records the repo's own files (or
  * their equivalents under another path) as the baseline instead of writing
  * the template over them. `--dry-run` computes the same report and writes
  * nothing. Returns the report; exits on invalid options, on options the
@@ -91,7 +95,7 @@ export function renderPacks(args) {
   const dry = Boolean(args['dry-run']);
   const record = readJson(path.join(ctx.dest, RECORD), null);
   const files = attachEquivalents(ctx.dest, buildFiles(all, order, ctx));
-  const report = { written: [], unchanged: [], conflicts: [], adopted: [], appended: [], settings: null, errors: [], todos: [] };
+  const report = { written: [], unchanged: [], conflicts: [], adopted: [], untracked: [], appended: [], settings: null, errors: [], todos: [] };
   const fileEntries = {};
   const kept = new Set();
 
@@ -123,6 +127,13 @@ export function renderPacks(args) {
     }
   }
 
+  // A recorded file of a rendered pack that this run no longer produces (a path
+  // token moved, an option dropped it) stops being tracked; it stays on disk.
+  const produced = new Set(files.map((f) => f.dest));
+  report.untracked = Object.entries(record?.files ?? {})
+    .filter(([dest, e]) => order.includes(e.pack) && !produced.has(dest))
+    .map(([dest]) => dest);
+
   const appended = applyAppends(all, order, ctx, dry);
   report.appended = appended.map(({ text: _text, ...a }) => a);
 
@@ -144,7 +155,7 @@ export function renderPacks(args) {
   }
   report.todos = fileTodos(files.filter((f) => !kept.has(f.dest)), ctx);
 
-  if (!dry) writeRecord(all, order, ctx, fileEntries, record, report.packageScripts?.added ?? [], appended);
+  if (!dry) writeRecord(all, order, ctx, fileEntries, record, report.packageScripts?.added ?? [], appended, report.untracked);
   return { ok: report.errors.length === 0, dryRun: dry, packs: order, ...report, manualSteps: packTodos(all, order, ctx) };
 }
 
