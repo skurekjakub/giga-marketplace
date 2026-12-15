@@ -42,6 +42,10 @@ const dir = (f) => (f.includes('/') ? f.slice(0, f.lastIndexOf('/')) : '.');
 const shortestFirst = (a, b) => a.split('/').length - b.split('/').length || a.length - b.length;
 const byBase = (files, ...names) => files.filter((f) => names.includes(base(f))).sort(shortestFirst);
 const STYLE_GUIDE_RE = /style-?guide/i;
+const GOTCHAS_INDEX_RE = /(^|\/)gotchas\/README\.md$/;
+
+/** Gotchas indexes (`gotchas/README.md`) first, then single-file `gotchas.md`, each shallowest first. */
+const gotchasFiles = (files) => [...files.filter((f) => GOTCHAS_INDEX_RE.test(f)).sort(shortestFirst), ...byBase(files, 'gotchas.md')];
 
 /**
  * Agent-workspace files the repo already has, found by name: agents, hooks
@@ -59,7 +63,7 @@ export function existingWorkspace(files) {
     skills: [...new Set(under('.claude/skills/').filter((f) => f.endsWith('/SKILL.md')).map((f) => f.split('/')[2]))],
     commentPolicy: byBase(files, 'comment-policy.md'),
     prGuides: byBase(files, 'commit-and-pr-format.md', 'pr-guidelines.md'),
-    gotchas: byBase(files, 'gotchas.md'),
+    gotchas: gotchasFiles(files),
     styleGuides: files.filter((f) => f.endsWith('.md') && STYLE_GUIDE_RE.test(base(f))).sort(shortestFirst),
     conventionsDirs: [...new Set(files.filter((f) => /(^|\/)conventions\/[^/]+\.md$/.test(f)).map(dir))].sort(shortestFirst),
     workingRules: byBase(files, 'agent-working-rules.md'),
@@ -171,6 +175,7 @@ export function equivalentsOf(templateDest, files) {
   if (/^\.claude\/agents\/rubber-duk-(review|post)\.md$/.test(templateDest)) found = files.filter((f) => f === '.claude/agents/rubber-duk.md');
   else if (templateDest.startsWith('.claude/hooks/')) found = files.filter((f) => f.startsWith('.claude/hooks/') && stem(f) === name && f !== templateDest);
   else if (['pr-guidelines.md', 'commit-and-pr-format.md'].includes(name)) found = byBase(files, 'commit-and-pr-format.md', 'pr-guidelines.md');
-  else if (['comment-policy.md', 'agent-working-rules.md', 'gotchas.md'].includes(name)) found = byBase(files, name);
+  else if (name === 'gotchas.md' || GOTCHAS_INDEX_RE.test(templateDest)) found = gotchasFiles(files);
+  else if (['comment-policy.md', 'agent-working-rules.md'].includes(name)) found = byBase(files, name);
   return found.filter((f) => f !== templateDest);
 }

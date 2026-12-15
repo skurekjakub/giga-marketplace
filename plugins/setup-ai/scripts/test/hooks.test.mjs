@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ENGINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'workspace.mjs');
 const has = (bin) => spawnSync('sh', ['-c', `command -v ${bin}`]).status === 0;
-const skip = process.platform === 'win32' || !has('bash') || !has('jq') ? 'needs bash and jq' : false;
+const skip = !has('bash') || !has('jq') ? 'needs bash and jq' : false;
 
 function renderedHooks() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'setup-ai-hooks-'));

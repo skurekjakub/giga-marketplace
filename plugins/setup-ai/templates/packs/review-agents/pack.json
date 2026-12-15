@@ -1,6 +1,6 @@
 {
   "name": "review-agents",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Review & build agents (rubber-duk-*)",
   "summary": "Adversarial subagents in .claude/agents: code reviewer, security auditor, backend and frontend builders, unit-test and e2e specialists, and a prose reviewer for posts and docs — stack-neutral bodies plus a per-repo stack profile and starter convention docs (comment policy, test quality, test layout, e2e conventions).",
   "recommends": [

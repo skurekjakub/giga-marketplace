@@ -48,7 +48,7 @@ A behaviour is verified when all three agree with the plan.
 - The e2e spec's assertions, read. A spec name that matches the ticket still needs its
   assertions read before it is cited.
 - `{{GOTCHAS_PATH}}` — before diagnosing an "unexpected" behaviour as a defect, check whether
-  it is a recorded framework trap.
+  it is a recorded framework trap: the index names the domain files to open.
 
 ## Traps
 

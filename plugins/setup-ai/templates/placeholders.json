@@ -15,6 +15,6 @@
   "CONVENTIONS_DIR": { "prompt": "Repo-relative folder holding the convention docs agents read (stack profile, test quality, …)", "default": "docs/conventions", "autoDefault": true, "infer": "an existing conventions/ folder holding .md files" },
   "COMMENT_POLICY_PATH": { "prompt": "Repo-relative path of the comment policy", "default": "{{CONVENTIONS_DIR}}/comment-policy.md", "autoDefault": true, "infer": "an existing comment-policy.md anywhere in the repo" },
   "PR_GUIDE_PATH": { "prompt": "Repo-relative path of the commit and pull-request guidelines", "default": "{{AI_DIR}}/resources/pr-guidelines.md", "autoDefault": true, "infer": "an existing commit-and-pr-format.md or pr-guidelines.md" },
-  "GOTCHAS_PATH": { "prompt": "Repo-relative path of the hard-won-lessons file", "default": "docs/gotchas.md", "autoDefault": true, "infer": "an existing gotchas.md" },
+  "GOTCHAS_PATH": { "prompt": "Repo-relative path of the hard-won-lessons index (domain files sit beside it)", "default": "docs/gotchas/README.md", "autoDefault": true, "infer": "an existing gotchas/README.md or gotchas.md" },
   "STYLE_GUIDE_DIR": { "prompt": "Repo-relative folder holding the prose style guides", "default": "{{AI_DIR}}/resources/styleguides", "infer": "the folder of an existing *style-guide*.md" }
 }
