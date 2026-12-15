@@ -258,6 +258,11 @@ are refreshed where the user hasn't edited them, and edited ones come back as co
    come back as `conflicts`. Run `diff` for them and handle each as in install step 6 (adopt,
    overwrite and carry over, overwrite). Then render for real with `--update` and the chosen
    `--overwrite` / `--adopt` lists.
+4. **Single-file gotchas.** When the record's `GOTCHAS_PATH` ends in `gotchas.md`, offer
+   the domain layout: set the token to `<same dir>/gotchas/README.md`, render, then move each
+   entry of the old file into `gotchas/<domain>.md` (asking the user to confirm the domains),
+   add a row per domain to the index, and delete the old file — the record no longer lists it.
+   Declined: keep the token; the old file is left as it is.
 
 ## Repair
 

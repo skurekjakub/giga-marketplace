@@ -14,6 +14,24 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.5.0] - 2026-12-15
+
+### Changed
+
+- **Gotchas are filed by domain.** `GOTCHAS_PATH` now names an index, default
+  `docs/gotchas/README.md`: one `<domain>.md` per domain beside it, split into
+  `<domain>/<subdomain>.md` once a domain passes 8 entries, never a `misc.md`. The
+  review agents, `project-bugfixing` and the `test-issue` playbook open only the domain files
+  that match. review-agents, dev-workflow and issue-tracking 0.4.0.
+- `detect` infers `GOTCHAS_PATH` from an existing `gotchas/README.md` before a `gotchas.md`,
+  and a single-file `gotchas.md` counts as the index's equivalent.
+
+### Migration
+
+- A repo recorded with a single-file `gotchas.md` keeps it until it opts in: the wizard's
+  **update** offers the move (new token value, entries moved into domain files, old file
+  deleted).
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

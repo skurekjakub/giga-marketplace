@@ -429,7 +429,7 @@ test('path tokens default to the old paths and follow a convention doc the repo 
   const facts = engine('detect', '--dest', owned.dir);
   // Assert
   assert.ok(fs.existsSync(path.join(fresh.dir, 'docs', 'conventions', 'comment-policy.md')));
-  assert.ok(fs.existsSync(path.join(fresh.dir, 'docs', 'gotchas.md')));
+  assert.ok(fs.existsSync(path.join(fresh.dir, 'docs', 'gotchas', 'README.md')));
   assert.ok(fs.existsSync(path.join(fresh.dir, '.agents', 'resources', 'pr-guidelines.md')));
   assert.match(read(fresh.dir, '.claude/agents/rubber-duk-review.md'), /`docs\/conventions\/comment-policy\.md` is authoritative/);
   assert.equal(record(fresh.dir).tokens.COMMENT_POLICY_PATH, 'docs/conventions/comment-policy.md');
@@ -437,6 +437,26 @@ test('path tokens default to the old paths and follow a convention doc the repo 
   assert.equal(facts.tokens.PR_GUIDE_PATH, '.ai/shared/commit-and-pr-format.md');
   assert.equal(facts.tokens.STYLE_GUIDE_DIR, '.ai/shared');
   assert.equal(facts.flags.existingWorkspace, true);
+});
+
+test('gotchas: the index wins over a single file, and either counts as the template\'s equivalent', (t) => {
+  // Arrange
+  const both = scratchRepo();
+  const single = scratchRepo();
+  t.after(both.cleanup);
+  t.after(single.cleanup);
+  write(both.dir, 'notes/gotchas.md', '# Old\n');
+  write(both.dir, 'docs/dev/gotchas/README.md', '# Index\n');
+  write(single.dir, 'notes/gotchas.md', '# Old\n');
+  // Act
+  const bothFacts = engine('detect', '--dest', both.dir);
+  const plan = engine('plan', '--dest', single.dir, '--packs', 'review-agents', '--values', single.values);
+  // Assert
+  assert.equal(bothFacts.tokens.GOTCHAS_PATH, 'docs/dev/gotchas/README.md');
+  const gotchas = plan.existing.find((e) => e.dest === 'docs/gotchas/README.md');
+  assert.ok(gotchas, JSON.stringify(plan.existing));
+  assert.equal(gotchas.how, 'equivalent');
+  assert.equal(gotchas.file, 'notes/gotchas.md');
 });
 
 test('adopting keeps the repo file, records it as the baseline, and only re-raises it when the template moves', (t) => {

@@ -93,7 +93,8 @@ the installed docs are the source of truth. This bites hardest on bugfixes,
 because the symptoms that look like application bugs — a page rendering
 empty, a stale value surviving a write, a boundary resolving in the wrong
 order — are usually framework caching or rendering semantics.
-`{{GOTCHAS_PATH}}` carries the ones already paid for.
+`{{GOTCHAS_PATH}}` indexes the ones already paid for, by domain — open the
+domain files that match the symptom.
 
 Repo facts a bugfix runs into:
 
@@ -440,7 +441,8 @@ it, add one.
 ### Phase 6 — Update the docs the fix invalidated
 
 Check the diff against `{{CONVENTIONS_DIR}}/` (the convention covering the
-surface you touched), `{{GOTCHAS_PATH}}` (add one if the trap generalises),
+surface you touched), `{{GOTCHAS_PATH}}` (if the trap generalises, add it to the matching domain
+file, splitting the domain into subdomains past 8 entries as the index says),
 the owning `{{AI_DIR}}/feature-constitution/<domain>/<slug>/README.md`, and
 `{{AI_DIR}}/dod/` if a definition-of-done item was wrong. Most bugfixes touch none,
 and "none" is a valid finding — record "Doc updates: none" in the Phase 6

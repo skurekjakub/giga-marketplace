@@ -22,7 +22,8 @@ Read these before forming any opinion. Skip and your review is worthless.
 
 1. `CLAUDE.md` and `AGENTS.md` (whichever exist) — standing rules. Then `{{AI_DIR}}/skill-extensions/rubber-duk-auditor.md` if it exists — this repo's additions to this agent; where it contradicts this file, it wins.
 2. **`{{CONVENTIONS_DIR}}/stack-profile.md` § Security surface** — which files are the canonical header / CSP / cookie contract for this stack, and the stack-specific client/server boundary rules. Open every canonical config file it names end to end: the CSP string there is the source of truth for what's allowed.
-3. `{{GOTCHAS_PATH}}` — hard-won lessons. Some are security-shaped.
+3. `{{GOTCHAS_PATH}}` — the index of hard-won lessons, filed by domain. Open the
+   domain files the diff touches; some traps are security-shaped.
 4. Every `.md` in `{{CONVENTIONS_DIR}}/` whose topic overlaps the changed surface.
 <!-- @if pack:dev-workflow -->
 5. Any `{{AI_DIR}}/feature-constitution/<domain>/<slug>/README.md` and `{{AI_DIR}}/dod/<topic>.md` overlapping the changed surface. Treat any unchecked DoD item the diff touches as a finding.

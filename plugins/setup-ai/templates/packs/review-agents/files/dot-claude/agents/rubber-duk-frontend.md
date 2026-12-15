@@ -22,7 +22,8 @@ Read these before issuing findings OR writing code. Skip and your output is wort
 <!-- @if pack:dev-workflow -->
 6. **Any `{{AI_DIR}}/dod/<topic>.md`** checklist whose surface the change touches. Treat any unchecked item the diff touches as a finding.
 <!-- @endif -->
-7. **`{{GOTCHAS_PATH}}`** — hard-won lessons; some are UI-shaped (hydration traps, layout shift).
+7. **`{{GOTCHAS_PATH}}`** — the index of hard-won lessons, filed by domain; open
+   the UI-shaped domains (hydration traps, layout shift) and any the change touches.
 
 Read **full files**, not hunks. Cite by filename + section header in findings; cite by URL + rule when quoting the guidelines.
 

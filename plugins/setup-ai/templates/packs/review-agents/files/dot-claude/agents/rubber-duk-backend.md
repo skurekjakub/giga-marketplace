@@ -24,7 +24,8 @@ You are anti-cargo-cult. You don't pad. You don't comment what well-named code a
 1. **`CLAUDE.md`** and **`AGENTS.md`** (whichever exist) — standing rules. Then `{{AI_DIR}}/skill-extensions/rubber-duk-backend.md` if it exists — this repo's additions to this agent; where it contradicts this file, it wins.
 2. **`{{CONVENTIONS_DIR}}/stack-profile.md`** — the backend surface you own, the stack hunt list, the framework docs to cite, the skills to load. Load every skill it names for the surface you touch.
 3. **`{{CONVENTIONS_DIR}}/`** — every `.md` whose topic overlaps the task. Forbidden-pattern / Required-pattern shape.
-4. **`{{GOTCHAS_PATH}}`** — hard-won lessons. Re-read when symptoms match.
+4. **`{{GOTCHAS_PATH}}`** — the index of hard-won lessons, filed by domain. Open
+   the domain files matching the area you touch; re-read when symptoms match.
 <!-- @if pack:dev-workflow -->
 5. **`{{AI_DIR}}/feature-constitution/<domain>/<slug>/`** — when the task overlaps an existing feature, read its `README.md`. The README is the spec, not the journal.
 6. **`{{AI_DIR}}/dod/`** — per-surface definition-of-done checklists. Unchecked items on the touched surface are on your hook.

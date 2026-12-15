@@ -1,15 +1,40 @@
 # Gotchas
 
-> **Adapt me.** Hard-won lessons agents should re-read when a symptom matches:
-> one heading per trap, the symptom first, then the cause and the fix. The
-> `rubber-duk-*` agents read this file before reviewing or building.
+Hard-won lessons, filed by domain. Read this index, then open only the domain
+files whose area matches the symptom or the change in front of you. The
+`rubber-duk-*` agents and the workflow skills read them before reviewing,
+building or fixing.
 
-<!-- Example entry — replace with your own:
+## Layout
 
-## Hydration mismatch after reading `window` in a state initializer
+- **One file per domain** beside this index: `<domain>.md`, one `##` heading
+  per trap.
+- **A domain splits into subdomains when it grows past 8 entries:** the file
+  becomes a folder, `<domain>/README.md` (a subdomain table like the one
+  below) plus `<domain>/<subdomain>.md`. Move the entries, then point the row
+  below at the folder's README — in the same commit.
+- **Never a `misc.md` or `general.md`.** A trap that fits no domain is
+  evidence for a new one; add its row in the same commit as the entry.
+- **One trap, one home.** Pick the domain where a reader would look for the
+  symptom; link from a second domain only when the symptom genuinely shows
+  up in both.
 
-**Symptom:** a warning about server/client markup mismatch on first load.
-**Cause:** the initial state read a browser-only value during server render.
-**Fix:** initialize with a server-safe value and read the browser value in an
-effect.
--->
+## Domains
+
+> **Adapt me.** Add a row per domain as the first entry for it lands. Name
+> domains after where the symptom shows up for a reader (`build`, `testing`,
+> `tooling`, `integrations`, a subsystem of the product), not after who
+> found it.
+
+| Domain | File | Traps about |
+| --- | --- | --- |
+
+## Entry shape
+
+```markdown
+## <The trap, named by its symptom>
+
+**Symptom:** what you see.
+**Cause:** why it happens.
+**Fix:** what to do instead.
+```
