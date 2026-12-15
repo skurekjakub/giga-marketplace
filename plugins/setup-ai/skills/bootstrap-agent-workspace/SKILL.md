@@ -257,11 +257,13 @@ are refreshed where the user hasn't edited them, and edited ones come back as co
    those only. Files the user hasn't edited since the last render are replaced; edited ones
    come back as `conflicts`. Run `diff` for them and handle each as in install step 6 (adopt,
    overwrite and carry over, overwrite). Then render for real with `--update` and the chosen
-   `--overwrite` / `--adopt` lists.
+   `--overwrite` / `--adopt` lists. `untracked` lists files the record stopped tracking because
+   no template produces them any more (a moved path token, a dropped option); they stay on
+   disk — ask whether to delete each one.
 4. **Single-file gotchas.** When the record's `GOTCHAS_PATH` ends in `gotchas.md`, offer
    the domain layout: set the token to `<same dir>/gotchas/README.md`, render, then move each
    entry of the old file into `gotchas/<domain>.md` (asking the user to confirm the domains),
-   add a row per domain to the index, and delete the old file — the record no longer lists it.
+   add a row per domain to the index, and delete the old file — the render reports it under `untracked`.
    Declined: keep the token; the old file is left as it is.
 
 ## Repair
