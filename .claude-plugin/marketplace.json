@@ -62,7 +62,7 @@
     {
       "name": "setup-ai",
       "source": "./plugins/setup-ai",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "Bootstrap an agent workspace in any repo — one wizard skill that asks what to set up, checks and installs prerequisites, then vendors and fills in template packs (working rules, hooks, review agents, dev workflows, Jira filing and QA with the jira-mcp server, GitHub issue filing, tech writing), adopts the equivalents a repo already has, merges settings and .mcp.json, and installs third-party skills via npx skills. Also reports status, diffs templates against local edits, and removes packs cleanly. Requires Node.js.",
       "category": "setup",
       "tags": [

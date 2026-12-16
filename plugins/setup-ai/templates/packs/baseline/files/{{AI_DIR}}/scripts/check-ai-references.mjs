@@ -19,6 +19,7 @@
  * in full.
  *
  * Skipped: git-ignored and machine-local paths (`*.local.*`, `.env*`);
+ * markdown inside dependency, build and tool-cache folders and agent scratch (`.superpowers`);
  * paths into dependency and build folders; site-absolute links (`/docs/x`);
  * paths holding a placeholder (`<slug>`, `*`, `NNN`); the optional
  * skill-extension files; skills installed from another repository
@@ -35,7 +36,8 @@ const RULES_FILE = `${AI_DIR}/agent-working-rules.md`;
 const CONSTITUTION_DIR = `${AI_DIR}/feature-constitution`;
 const JOURNAL_DIRS = ['feature-constitution', 'refactoring', 'bugfixes', 'followups', 'analysis'].map((d) => `${AI_DIR}/${d}/`);
 const OPTIONAL_PREFIX = `${AI_DIR}/skill-extensions/`;
-const SKIPPED_DIRS = new Set(['.git', 'node_modules', '.venv', 'venv', '.cache', 'cache', 'dist', 'build', 'out', 'coverage']);
+const SKIPPED_DIRS = new Set(['.git', 'node_modules', '.venv', 'venv', '.cache', 'cache', 'dist', 'build', 'out', 'coverage',
+  '.superpowers', '.pytest_cache', '.ruff_cache', '.mypy_cache', '.import_linter_cache', '__pycache__', '.tox']);
 
 const RULE_DEFINITION = /^\s*- \[(wr:[a-z0-9-]+)\]/gm;
 const RULE_CITATION = /\bwr:[a-z0-9]+(?:-[a-z0-9]+)*/g;

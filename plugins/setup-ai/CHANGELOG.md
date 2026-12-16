@@ -14,6 +14,16 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.7.1] - 2026-12-16
+
+### Fixed
+
+- **`check-ai-references.mjs` skips tool caches and agent scratch** (baseline 0.4.1). The
+  markdown scan passes over `.superpowers`, `.pytest_cache`, `.ruff_cache`, `.mypy_cache`,
+  `.import_linter_cache`, `__pycache__` and `.tox`, beside the dependency and build folders it
+  already skipped. A pytest cache's README and the subagent-driven-development workspace's
+  briefs and reports otherwise failed the check on paths that exist only in someone's scratch.
+
 ## [0.7.0] - 2026-12-15
 
 ### Added
