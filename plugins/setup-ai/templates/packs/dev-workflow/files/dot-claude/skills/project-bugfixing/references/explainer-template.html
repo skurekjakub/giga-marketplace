@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   ═══════════════════════════════════════════════════════════════════════════
   EXPLAINER TEMPLATE — {{AI_DIR}}/bugfixes/NNN-<slug>/explainer.html
@@ -7,7 +12,7 @@
   delete this comment block. Publish with the `Artifact` tool.
 
   HOW TO USE IT
-  - The <style> block is the house style for bugfix explainers and is NOT a
+  - The style block is the house style for bugfix explainers and is NOT a
     fill slot. Leave the tokens alone so the series reads as one series. Add a
     rule if a figure needs one; do not restyle what is here.
   - Sections are fixed: BEFORE → THE DEFECT → THE CHANGE → RESIDUAL RISK. Do
@@ -23,8 +28,16 @@
   - Both themes are handled by the tokens. Do not write component CSS inside a
     media query; restyle the token instead.
 
+  COPY THE WHOLE FILE, THEN EDIT THE COPY
+  Never cut the styles out by searching for their tag, and never write a literal
+  tag in a comment here: a search finds the comment first, and the page loses the
+  rule that defines every colour. Before publishing, render the page and look at it,
+  in any browser or without a window (Edge and Chrome take the same options):
+    msedge --headless=new --window-size=900,1100 --screenshot=<png> <file URL>
+  A white page with black Times text means that the styles are broken.
+
   THE TITLE IS A BUG-REPORT TITLE
-  <title>, the <h1>, and the `description` you pass to `Artifact` all name the
+  The page title, the h1, and the `description` you pass to `Artifact` all name the
   defect the way a tracker entry would: short, flat, to the point. Roughly 4-8
   words. Name the thing and what is wrong with it, then stop.
     ✅ Checkout total ignores discount codes
@@ -371,12 +384,13 @@
     font-weight: 600;
   }
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="masthead">
     <p class="kicker">Bugfix NNN · FILL: the file or module · shipped</p>
 
-    <!-- FILL: the same sentence as <title>. Symbol, condition, consequence.
+    <!-- FILL: the same sentence as the page title. Symbol, condition, consequence.
          Wrap identifiers in <code>. Not a headline. -->
     <h1>FILL: the defect, named</h1>
 
@@ -508,3 +522,5 @@
   container with `overflow-x: auto` so the page body never scrolls sideways,
   and give the numeric column `font-variant-numeric: tabular-nums`.
 -->
+</body>
+</html>

@@ -14,6 +14,16 @@ versions are setup-ai's `plugin.json` version, which `.claude/setup-ai.json` rec
 - Changed arrays in `.claude/settings.json` are re-serialized whole (a one-line array the merge
   appends to becomes multi-line); arrays the merge doesn't touch keep their text.
 
+## [0.7.2] - 2026-12-22
+
+### Fixed
+
+- **Explainer pages no longer lose their styles** (dev-workflow 0.5.1). The instructions in both
+  explainer templates held a literal style tag, so cutting the style block out by its tag
+  started inside the comment and dropped the rule that defines the colours. The comments no
+  longer hold that tag, the templates are complete pages to copy whole, and they say to render the
+  page before publishing it.
+
 ## [0.7.1] - 2026-12-16
 
 ### Fixed

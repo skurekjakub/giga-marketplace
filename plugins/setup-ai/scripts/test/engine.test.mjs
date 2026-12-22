@@ -860,6 +860,21 @@ for (const packs of [ALL_PACKS, 'baseline,review-agents', 'baseline']) {
   });
 }
 
+test('explainer templates render as complete pages whose first style tag opens the styles', (t) => {
+  const { dir, values, cleanup } = scratchRepo();
+  t.after(cleanup);
+
+  engine('render', '--dest', dir, '--packs', ALL_PACKS, '--values', values);
+
+  for (const file of ['.claude/skills/project-bugfixing/references/explainer-template.html', '.agents/resources/skills/explainer-template.html']) {
+    const page = fs.readFileSync(path.join(dir, file), 'utf8');
+    assert.match(page, /^<!DOCTYPE html>/, file);
+    assert.match(page, /<\/body>\s*<\/html>\s*$/, file);
+    assert.match(page.slice(page.indexOf('<style>')), /^<style>\s*:root \{/, file);
+    assert.match(page.slice(page.indexOf('<title>')), /^<title>[^<]*<\/title>/, file);
+  }
+});
+
 test('the reference check names each broken rule ID, link, slug and path', (t) => {
   // Arrange
   const repo = scratchRepo();
