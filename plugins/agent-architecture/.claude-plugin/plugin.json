@@ -1,7 +1,7 @@
 {
   "name": "agent-architecture",
-  "version": "0.2.0",
-  "description": "Design, build and audit multi-agent systems — agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, and autonomous optimization loops.",
+  "version": "0.3.0",
+  "description": "Design, build and audit multi-agent systems — agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, autonomous optimization loops, and labs where agent teams build competing approaches side by side.",
   "author": {
     "name": "skurekj",
     "email": "skurekjakub@gmail.com"
@@ -12,6 +12,8 @@
     "subagents",
     "multi-agent",
     "evals",
-    "autoloop"
+    "autoloop",
+    "agent-teams",
+    "lab"
   ]
 }
