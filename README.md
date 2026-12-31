@@ -16,7 +16,7 @@ Install and use — nothing to configure.
 
 | Plugin | What it gives you |
 |---|---|
-| `agent-architecture` | Designing, building and auditing multi-agent systems: agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, autonomous optimization loops. |
+| `agent-architecture` | Designing, building and auditing multi-agent systems: agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, autonomous optimization loops, labs where agent teams build competing approaches side by side. |
 | `research-planning` | Iterative multi-round web research, deep research that leaves a measured evidence record, mapping your own unknown unknowns before a long task, task-graph planning. |
 | `copilot-cli` | GitHub Copilot CLI: debug-log analysis, extension development, system-prompt patching, writing large files without timeouts. |
 | `npm-maintenance` | Moving npm dependencies safely: audit fixes, in-range refreshes, release-age cooldown failures. |

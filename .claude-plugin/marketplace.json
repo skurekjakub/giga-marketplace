@@ -9,7 +9,7 @@
     {
       "name": "agent-architecture",
       "source": "./plugins/agent-architecture",
-      "description": "Design, build and audit multi-agent systems — agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, and autonomous optimization loops.",
+      "description": "Design, build and audit multi-agent systems — agent-as-function orchestrators with filesystem artifact handoff, fractal orchestrator architectures, workflow evals, guided agent-family creation, autonomous optimization loops, and labs where agent teams build competing approaches side by side.",
       "category": "agents",
       "tags": [
         "agents",
@@ -17,7 +17,9 @@
         "subagents",
         "multi-agent",
         "evals",
-        "autoloop"
+        "autoloop",
+        "agent-teams",
+        "lab"
       ]
     },
     {
